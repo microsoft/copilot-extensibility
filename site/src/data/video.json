@@ -10,6 +10,20 @@
   },
   "items": [
     {
+      "title": "Copilot Dev Camp Summit - Winter Edition 2026",
+      "technology": "Microsoft 365 Copilot",
+      "accent": "purple",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=YNq1l4k2_sc"
+    },
+    {
+      "title": "GitHub Copilot meets Microsoft IQ!",
+      "technology": "Work IQ",
+      "accent": "orange",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=rDB-XvSfcGE"
+    },
+    {
       "title": "Copilot Extensibility Monthly Community Calls",
       "technology": "Copilot Community",
       "accent": "blue",

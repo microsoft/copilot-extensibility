@@ -6,6 +6,15 @@
   "items": [
     {
       "type": "Blog",
+      "title": "GitHub Copilot meets Microsoft IQ!",
+      "publishedAt": "2026-12-14T12:43:47.138+02:00",
+      "description": "Discover how GitHub Copilot integrates with Microsoft IQ to enhance productivity.",
+      "icon": "bot",
+      "accent": "orange",
+      "link": { "label": "Read more", "url": "https://devblogs.microsoft.com/microsoft365dev/github-copilot-meets-microsoft-iq/" }
+    },
+    {
+      "type": "Blog",
       "title": "Work IQ: SharePoint Tools",
       "publishedAt": "2026-11-06T12:43:47.138+02:00",
       "description": "Explore the new SharePoint Tools for Work IQ with a developer's perspective.",
