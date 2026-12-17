@@ -24,6 +24,20 @@
       "url": "https://www.youtube.com/watch?v=rDB-XvSfcGE"
     },
     {
+      "title": "Announcing Copilot Cowork and plugin support for Copilot UX components",
+      "technology": "Copilot UX",
+      "accent": "purple",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=EJskzYACUsA"
+    },
+    {
+      "title": "Introducing the Starter Pack for Work IQ",
+      "technology": "Work IQ",
+      "accent": "orange",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=HdAQtYuHz7Q"
+    },
+    {
       "title": "Copilot Extensibility Monthly Community Calls",
       "technology": "Copilot Community",
       "accent": "blue",
