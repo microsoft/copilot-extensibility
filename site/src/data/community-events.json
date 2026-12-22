@@ -19,14 +19,14 @@
         "link": { "label": "Explore", "url": "https://aka.ms/flywithcopilot/" }
       },
       {
-        "title": "Copilot Dev Camp Summit",
+        "title": "Copilot Extensibility Summit",
         "description": "Join our global developer community event.",
         "icon": "mountain",
         "accent": "green",
         "organizer": "Copilot Extensibility team",
-        "date": "2026-12-16",
-        "endDate": "2026-12-16",
-        "link": { "label": "Register", "url": "https://aka.ms/CopilotDevCamp/Summit/" }
+        "date": "2027-03-31",
+        "endDate": "2027-03-31",
+        "link": { "label": "Register", "url": "https://aka.ms/copilot/extend/summit/" }
       },
       {
         "title": "Copilot Extensibility Monthly Community Call",
