@@ -1,7 +1,7 @@
 ---
 /**
  * Videos — "Videos" section: a responsive grid of YouTube video thumbnails tagged by
- * technology area. Config: `video.json`. Each item only provides a YouTube `url`, `title`,
+ * technology area. Config: `video.json`. Each item provides `publishedAt`, a YouTube `url`, `title`,
  * `technology` and an optional `kind` ("video" by default, or "playlist"); the thumbnail image
  * and the watch link are both derived from the URL at build time (see `utils/youtube.ts`), so
  * there is no separate thumbnail field to keep in sync. Playlists get a "Playlist" badge over the
@@ -25,7 +25,7 @@ const { config } = Astro.props;
   <SectionHeader heading={config.heading} />
   <ul class="video-grid">
     {
-      config.items.slice(0, 8).map((item) => {
+      config.items.map((item) => {
         const isPlaylist = item.kind === 'playlist';
         if (isPlaylist && !getYouTubePlaylistId(item.url)) {
           console.warn(`[Videos] "${item.title}" is marked "kind": "playlist" but its URL has no "list=" parameter: ${item.url}`);

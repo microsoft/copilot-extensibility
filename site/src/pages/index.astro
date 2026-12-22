@@ -41,18 +41,26 @@ import ecosystemJson from '../data/ecosystem.json';
 import teamJson from '../data/team.json';
 import { buildSearchIndex } from '../utils/search';
 import { parseFeaturedContentType, parseVideoKind } from '../types/config';
+import { selectPublishedItems } from '../utils/publication';
 
 // Typed views over the JSON files: `astro check` fails if a JSON file doesn't match its contract.
+const now = Date.now();
 const navigation: NavigationConfig = navigationJson;
 const hero: HeroConfig = heroJson;
 const quickLinks: QuickLinksConfig = quickLinksJson;
 const featured: FeaturedContentConfig = {
   ...featuredJson,
-  items: featuredJson.items.map((item) => ({ ...item, type: parseFeaturedContentType(item.type) })),
+  items: selectPublishedItems(
+    featuredJson.items.map((item) => ({ ...item, type: parseFeaturedContentType(item.type) })),
+    now,
+  ),
 };
 const videos: VideosConfig = {
   ...videoJson,
-  items: videoJson.items.map((item) => ({ ...item, kind: parseVideoKind((item as { kind?: string }).kind) })),
+  items: selectPublishedItems(
+    videoJson.items.map((item) => ({ ...item, kind: parseVideoKind((item as { kind?: string }).kind) })),
+    now,
+  ),
 };
 const technologies: TechnologiesConfig = technologiesJson;
 const learningPaths: LearningPathsConfig = learningPathsJson;

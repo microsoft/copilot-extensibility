@@ -31,7 +31,8 @@ interface SearchSources {
 /**
  * Builds the client-side search index consumed by the header search box.
  * It is computed at build time from the same JSON files that render the page,
- * so every new entry added to a configuration file becomes searchable automatically.
+ * Featured content and videos are already limited to published selections by the home page.
+ * Other entries added to a configuration file become searchable automatically.
  */
 export function buildSearchIndex(sources: SearchSources): SearchEntry[] {
   const entries: SearchEntry[] = [];

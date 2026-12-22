@@ -289,7 +289,8 @@ All TypeScript contracts are in [`src/types/config.ts`](../site/src/types/config
 - **Purpose:** highlight a curated set of resources of different types (blog, video, lab, cookbook, sample…).
 - **Config:** `featured-content.json` (`FeaturedContentConfig`): `heading` (`id`, `title`, `viewAll`) and `items[]`
   with `type` (badge text), `title`, `publishedAt` (ISO 8601 date and time), `description`, `icon`, `accent`, `link`.
-- **Inner workings:** validates publication timestamps, selects the eight newest items and renders them newest first.
+- **Inner workings:** the home page uses `utils/publication.ts` to validate publication timestamps, exclude future
+  items, and select up to eight published items, newest first, for both cards and site search.
   Items with equal timestamps retain their JSON order. The responsive `auto-fill` grid uses a minimum width of 240px
   per card.
   The whole card is the link; the CTA text comes from `link.label`.
@@ -300,7 +301,12 @@ All TypeScript contracts are in [`src/types/config.ts`](../site/src/types/config
   area it covers. Placed right after Featured content.
 - **Config:** `video.json` (`VideosConfig`): `heading` (with `viewAll`) and `items[]` with `title`, `technology`
   (badge text), `accent` (badge/card color — reuse the same accent as the matching entry in `technologies.json`
-  for consistency), optional `kind` (`"video"` default, or `"playlist"`) and `url` (the canonical YouTube URL).
+  for consistency), required `publishedAt` (ISO date and time with timezone), optional `kind` (`"video"` default,
+  or `"playlist"`) and `url` (the canonical YouTube URL).
+- **Scheduling:** the home page uses the same publication helper as featured content to select the newest eight
+  published videos/playlists for cards and search. Both sections are evaluated at build time; a daily 05:00 UTC
+  deployment refreshes scheduled content without a new commit. Publication occurs after a successful deployment
+  built at or after the timestamp, not at the exact instant.
 - **Inner workings:** `utils/youtube.ts` extracts the video ID from `url` (supports `watch`, `youtu.be`, `shorts`
   and `embed` links) and builds the thumbnail URL (`https://i.ytimg.com/vi/<id>/hqdefault.jpg`, which exists for
   every public video) — there is no separate thumbnail field to keep in sync. Each card shows the thumbnail with a

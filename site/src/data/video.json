@@ -10,7 +10,32 @@
   },
   "items": [
     {
+      "title": "The new Microsoft Copilot harness in Copilot Studio",
+      "publishedAt": "2027-01-05T14:00:00Z",
+      "technology": "Microsoft 365 Copilot",
+      "accent": "orange",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=7iBEdoYCP0I"
+    },
+    {
+      "title": "Understanding Copilot Plugins",
+      "publishedAt": "2026-12-29T14:00:00Z",
+      "technology": "Microsoft 365 Copilot",
+      "accent": "blue",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=vrZuOugcfjs"
+    },
+    {
+      "title": "Work IQ: What's New",
+      "publishedAt": "2026-12-23T14:00:00Z",
+      "technology": "Microsoft 365 Copilot",
+      "accent": "indigo",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=iVfbOgAnMXI"
+    },
+    {
       "title": "Copilot Dev Camp Summit - Winter Edition 2026",
+      "publishedAt": "2026-12-23T14:00:00Z",
       "technology": "Microsoft 365 Copilot",
       "accent": "purple",
       "kind": "video",
@@ -18,6 +43,7 @@
     },
     {
       "title": "GitHub Copilot meets Microsoft IQ!",
+      "publishedAt": "2026-12-22T00:00:00Z",
       "technology": "Work IQ",
       "accent": "orange",
       "kind": "video",
@@ -25,6 +51,7 @@
     },
     {
       "title": "Announcing Copilot Cowork and plugin support for Copilot UX components",
+      "publishedAt": "2026-12-22T00:00:00Z",
       "technology": "Copilot UX",
       "accent": "purple",
       "kind": "video",
@@ -32,6 +59,7 @@
     },
     {
       "title": "Introducing the Starter Pack for Work IQ",
+      "publishedAt": "2026-12-22T00:00:00Z",
       "technology": "Work IQ",
       "accent": "orange",
       "kind": "video",
@@ -39,6 +67,7 @@
     },
     {
       "title": "Copilot Extensibility Monthly Community Calls",
+      "publishedAt": "2026-12-22T00:00:00Z",
       "technology": "Copilot Community",
       "accent": "blue",
       "kind": "playlist",
@@ -46,6 +75,7 @@
     },
     {
       "title": "Work IQ: SharePoint MCP Tools",
+      "publishedAt": "2026-12-22T00:00:00Z",
       "technology": "Work IQ",
       "accent": "green",
       "kind": "video",
@@ -53,6 +83,7 @@
     },
     {
       "title": "Copilot Dev Camp Summit",
+      "publishedAt": "2026-12-22T00:00:00Z",
       "technology": "Microsoft 365 Copilot",
       "accent": "blue",
       "kind": "playlist",
@@ -60,6 +91,7 @@
     },
     {
       "title": "Work IQ: the new retrieve tool",
+      "publishedAt": "2026-12-22T00:00:00Z",
       "technology": "Work IQ",
       "accent": "orange",
       "kind": "video",
@@ -67,6 +99,7 @@
     },
     {
       "title": "Copilot Dev Camp Summit - Fall Edition 2026",
+      "publishedAt": "2026-12-22T00:00:00Z",
       "technology": "Microsoft Copilot",
       "accent": "indigo",
       "kind": "video",
@@ -74,6 +107,7 @@
     },
     {
       "title": "Microsoft IQ Live - Series",
+      "publishedAt": "2026-12-22T00:00:00Z",
       "technology": "Microsoft IQ",
       "accent": "green",
       "kind": "playlist",
@@ -81,6 +115,7 @@
     },
     {
       "title": "The Microsoft IQ Series",
+      "publishedAt": "2026-12-22T00:00:00Z",
       "technology": "Microsoft IQ",
       "accent": "orange",
       "kind": "playlist",
@@ -88,6 +123,7 @@
     },
     {
       "title": "Copilot in SharePoint",
+      "publishedAt": "2026-12-22T00:00:00Z",
       "technology": "Microsoft Copilot",
       "accent": "green",
       "kind": "playlist",
@@ -95,6 +131,7 @@
     },
     {
       "title": "Skill up on Copilot Studio with April Dunnam and Jack Rowbotham!",
+      "publishedAt": "2026-12-22T00:00:00Z",
       "technology": "Copilot Studio",
       "accent": "purple",
       "kind": "video",

@@ -23,7 +23,8 @@ flowchart LR
     E --> F[https://microsoft.github.io/copilot-extensibility/]
 ```
 
-1. Every push to `main` that changes `site/**` or the workflow (or a manual run) triggers the **Deploy to GitHub Pages** workflow.
+1. Every push to `main` that changes `site/**` or the workflow, a manual run, or the daily **05:00 UTC**
+   schedule triggers the **Deploy to GitHub Pages** workflow.
 2. The **build** job installs dependencies in `site/`, runs `astro build` and uploads the generated `site/dist/`
    folder as a GitHub Pages artifact.
 3. The **deploy** job publishes that artifact to the `github-pages` environment.
@@ -92,6 +93,8 @@ on:
       - 'site/**'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * *'
 
 permissions:
   contents: read
@@ -127,6 +130,8 @@ Key points:
   `site/package-lock.json`, runs the `build` script and uploads `site/dist/` as the Pages artifact.
 - The `paths` filter redeploys only when something under `site/` (or the workflow itself) changes; edits to the
   README or to `docs/` don't trigger a deployment. Use **Run workflow** to force a deployment at any time.
+- The daily schedule runs on the default branch without requiring content changes. GitHub Actions may delay
+  scheduled runs and can disable schedules in inactive public repositories; check that the workflow remains enabled.
 
 ## Step 4 — Enable GitHub Pages with "GitHub Actions" as the source
 
@@ -166,6 +171,7 @@ Choose one of the following:
 
 - **Push/merge to `main`**: any commit on `main` starts the workflow automatically.
 - **Manual run**: open **Actions → Deploy to GitHub Pages → Run workflow**, select `main` and confirm.
+- **Daily schedule**: the default branch rebuilds automatically at 05:00 UTC.
 
 ## Step 7 — Monitor the workflow
 
@@ -200,15 +206,15 @@ Content lives in JSON files under [`site/src/data/`](../site/src/data) (one file
 3. Open a pull request; once approved, **merge to `main`**.
 4. The workflow publishes the new version automatically.
 
-> Event lists are evaluated at **build time**. If `hidePast` is enabled for an event group, past events disappear
-> on the next deployment. To refresh regularly without content changes, you can add a `schedule` trigger to the
-> workflow, for example a daily rebuild:
->
-> ```yaml
-> on:
->   schedule:
->     - cron: '0 5 * * *'
-> ```
+Featured content and videos require `publishedAt` (an ISO date and time with timezone). At **build time**, each
+section selects up to eight items whose timestamp has been reached, ordered newest first. Future items are absent
+from both cards and site search. Merge scheduled content ahead of time; the daily **05:00 UTC** rebuild publishes
+it after the first successful deployment built at or after `publishedAt`. Publication is not exact-time:
+an item scheduled just after the daily build waits until the next day's build, plus Actions/deployment/CDN delays.
+Use **Run workflow** to publish sooner after its timestamp has been reached.
+
+Event lists are also evaluated at build time. If `hidePast` is enabled for an event group, past events disappear
+on the next deployment, including the daily rebuild.
 
 ## Rolling back
 

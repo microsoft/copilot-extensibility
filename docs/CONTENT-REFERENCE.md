@@ -15,7 +15,7 @@ Field paths below are relative to each file. `items[]` means an entry in the `it
 | File | Where to add content | Required fields per entry | Optional fields per entry |
 | --- | --- | --- | --- |
 | [`featured-content.json`](../site/src/data/featured-content.json) | `items[]` | `type`, `title`, `publishedAt`, `description`, `icon`, `accent`, `link` | None |
-| [`video.json`](../site/src/data/video.json) | `items[]` | `title`, `technology`, `accent`, `url` | `kind` |
+| [`video.json`](../site/src/data/video.json) | `items[]` | `title`, `publishedAt`, `technology`, `accent`, `url` | `kind` |
 | [`technologies.json`](../site/src/data/technologies.json) | `items[]` | `name`, `icon`, `accent`, `url` | `description`, `image` |
 | [`learning-paths.json`](../site/src/data/learning-paths.json) | `items[]` | `title`, `description`, `icon`, `accent`, `illustration`, `link` | None |
 | [`quick-links.json`](../site/src/data/quick-links.json) | `items[]` | `title`, `description`, `icon`, `accent`, `link` | None |
@@ -63,11 +63,15 @@ Choose `icon` and `accent` separately. Unsupported types fail validation when th
 | Fractional seconds | Optional, exactly three digits when used: `"2026-10-20T13:00:00.000Z"`. |
 | Date-only values | Not supported here. `"2026-10-20"` is an event-date format, not a featured timestamp. |
 | Display order | Newest `publishedAt` first. Equal timestamps retain their JSON order. |
-| Display limit | Only the newest **eight** entries are rendered as featured cards. |
-| Future timestamps | Not a scheduling mechanism: future-dated entries are included and sorted normally. |
+| Display limit | Only the newest **eight published** entries are rendered as featured cards. |
+| Future timestamps | Hidden from cards and site search until `publishedAt <=` the build's current date/time. |
 | Invalid timestamp | Stops the build with an error. |
 
-See [FeaturedContent.astro](../site/src/components/FeaturedContent.astro) for timestamp validation and selection.
+The same timestamp rules apply to videos and playlists. Selection happens at build time using the shared
+[publication helper](../site/src/utils/publication.ts), and site search uses the same selected items as the cards.
+The [deployment workflow](../.github/workflows/deploy.yml) rebuilds daily at **05:00 UTC**, in addition to
+content pushes and manual runs. Scheduled items appear after the first successful deployment built at or after their
+timestamp, not at the exact second; GitHub Actions scheduling and CDN propagation can add delays.
 
 ## 3. `icon`: supported names
 
@@ -192,12 +196,13 @@ The typical placements are conventions, not restrictions.
 The artwork has its own colors; `accent` does not recolor it. Unknown names render no artwork.
 Illustration names are currently typed as strings, so check them manually.
 
-## 6. Videos: `kind`, `technology`, and `url`
+## 6. Videos: `publishedAt`, `kind`, `technology`, and `url`
 
 These fields belong to [`video.json`](../site/src/data/video.json); use `kind`, not the featured-card `type`.
 
 | Field / value | Required? | Meaning and behavior |
 | --- | --- | --- |
+| `publishedAt` | Yes | ISO date and time with timezone; the same scheduling, ordering, and validation rules as featured content above. |
 | `kind: "video"` | No; default when omitted | Single-video card with a play overlay. |
 | `kind: "playlist"` | No | Stacked-thumbnail styling and a "Playlist" badge. Include a `list` parameter in the URL. |
 | `technology` | Yes | Free-text badge, for example `"Copilot Studio"` or `"MCP"`. It is not an enum or a reference that must match a technology entry. Prefer consistent existing names. |
@@ -214,8 +219,11 @@ These fields belong to [`video.json`](../site/src/data/video.json); use `kind`, 
 | Playlist with thumbnail | `https://www.youtube.com/watch?v=VIDEO_ID&list=PLAYLIST_ID` (use a representative video) |
 | Bare playlist | `https://www.youtube.com/playlist?list=PLAYLIST_ID` links to a playlist but cannot provide a thumbnail; avoid for normal publishing. |
 
-Replace the placeholder IDs with actual YouTube IDs. Only the first eight items render on the home page,
-in JSON order; additional items remain in the file but are not displayed. Unsupported `kind` values fail at build time. A playlist without `list`, or a URL from which
+Replace the placeholder IDs with actual YouTube IDs. Only the newest eight published items render on the home page,
+newest first; equal timestamps retain their JSON order. Existing videos use a shared migration timestamp,
+`2026-12-22T00:00:00Z`, to preserve their original order; this is not their original YouTube publication date.
+Additional items remain in the file but are not displayed or included in site search.
+Unsupported `kind` values fail at build time. A playlist without `list`, or a URL from which
 no thumbnail can be derived, produces a warning; the latter renders a fallback icon instead of an image.
 See [Videos.astro](../site/src/components/Videos.astro) and the [YouTube helpers](../site/src/utils/youtube.ts).
 

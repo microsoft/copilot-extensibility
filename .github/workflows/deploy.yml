@@ -12,6 +12,9 @@ on:
       - '.github/workflows/deploy.yml'
   # Allow manual runs from the Actions tab.
   workflow_dispatch:
+  # Refresh scheduled content and event visibility daily at 05:00 UTC.
+  schedule:
+    - cron: '0 5 * * *'
 
 # Permissions required to create a GitHub Pages deployment.
 permissions:

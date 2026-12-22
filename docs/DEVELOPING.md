@@ -119,6 +119,7 @@ npm run preview   # serve site/dist/ at http://localhost:4321/copilot-extensibil
 | `npm ci` | Install dependencies exactly as locked. |
 | `npm run dev` | Start the development server with hot reload on port 4321. |
 | `npm run check` | Run `astro check`: TypeScript and `.astro` diagnostics, including JSON-vs-contract validation. |
+| `node --experimental-strip-types --test src/utils/publication.test.mjs` | Test publication filtering, ordering, limits, and timestamp validation. |
 | `npm run build` | Build the static site into `site/dist/`. |
 | `npm run preview` | Serve the production build locally. |
 | `npm run astro -- <cmd>` | Run any other Astro CLI command, e.g. `npm run astro -- --version`. |
@@ -159,7 +160,7 @@ page:
 | `external` | Optional. Set `false` to open an external link in the same tab, or `true` to open an internal link in a new tab. |
 | `icon` | The name of an icon defined in [`Icon.astro`](../site/src/components/Icon.astro), e.g. `puzzle`, `code`, `users`, `calendar`, `github`. Unknown names fall back to a generic icon and print a warning in the terminal. |
 | Featured content `type` | One of `Cookbook`, `Blog`, `Lab`, `News`, `Article`, `Website`, `Video`. |
-| Featured content `publishedAt` | Required ISO 8601 date and time, such as `2026-10-13T12:43:47+02:00`. The eight newest featured items are displayed in descending publication order. |
+| Featured content / video `publishedAt` | Required ISO 8601 date and time with timezone, such as `2026-10-13T12:43:47+02:00`. Each section displays up to eight published items, newest first; future items stay out of cards and search until a build at or after this timestamp. |
 | `accent` | One of `purple`, `blue`, `green`, `orange`, `teal`, `pink`, `indigo`, `red`, `yellow`, `gray`. |
 | `illustration` | `blocks`, `cubes`, `code` (learning paths) or `people`, `calendar`, `folder` (ecosystem). |
 | Dates (`date`, `endDate`) | Use ISO format `YYYY-MM-DD` for dated events. Ranges are formatted automatically (`Nov 10–11, 2026`). The `date` property also accepts free text such as `"Monthly"`; free-text events are not sorted or filtered as dated events. |
@@ -217,8 +218,10 @@ file doesn't matter. With `"hidePast": true`, events whose date has passed are d
 }
 ```
 
-The Featured content section renders at most eight items, newest first. Items with the same `publishedAt` value retain
-their order from the JSON file.
+Featured content and Videos each render at most eight published items, newest first. Items with the same
+`publishedAt` value retain their order from the JSON file. The production site rebuilds daily at **05:00 UTC**;
+scheduled items appear after the first successful deployment built at or after their timestamp, not at the exact
+second. See [Publishing](./PUBLISHING.md#day-to-day-updating-the-content).
 
 **Add a technology** (`technologies.json` → `items`). To use an official logo, add `"image": "/logos/<file>.svg"`:
 
@@ -233,6 +236,7 @@ a consistent badge color across the two sections:
 ```json
 {
   "title": "Build your first MCP server",
+  "publishedAt": "2026-10-13T12:43:47+02:00",
   "technology": "MCP",
   "accent": "pink",
   "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
@@ -247,6 +251,7 @@ button:
 ```json
 {
   "title": "Copilot Extensibility Monthly Community Calls",
+  "publishedAt": "2026-10-13T12:43:47+02:00",
   "technology": "Copilot Community",
   "accent": "indigo",
   "kind": "playlist",
@@ -267,6 +272,7 @@ placing it in `site/public/team/`:
 Grids are responsive, so adding or removing items never requires CSS changes. New items in `featured-content.json`,
 `video.json`, `technologies.json`, `learning-paths.json` and `community-events.json` are also picked up by the header
 search automatically; team members aren't, since they don't link anywhere.
+For featured content and videos, search includes only the same eight published items selected for each section.
 
 ### 4.4 When validation fails
 

@@ -124,7 +124,7 @@ export interface FeaturedContentConfig {
     /** Content type shown as a badge. */
     type: FeaturedContentType;
     title: string;
-    /** ISO 8601 date and time used to select and order the newest featured content. */
+    /** ISO 8601 date and time with timezone; hidden until this instant, then ordered newest first. */
     publishedAt: string;
     description: string;
     icon: IconName;
@@ -242,6 +242,8 @@ export function parseVideoKind(value: string | undefined): VideoKind {
 
 export interface VideoItem {
   title: string;
+  /** ISO 8601 date and time with timezone; hidden until this instant, then ordered newest first. */
+  publishedAt: string;
   /** Technology area the video covers, shown as a badge (e.g. "Copilot Studio", "MCP"). */
   technology: string;
   /** Badge color. Reuse the same accent as the matching entry in `technologies.json` for consistency. */
